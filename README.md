@@ -12,7 +12,9 @@ A no-clutter, remote-first home screen for the Samsung UN55MU7100. It runs as a 
 
 ## Install
 
-Publish the directory as an npm package, then add `npm/eli-tv-home` in TizenBrew's Module Manager and select it as the auto-launch module. For private testing, serve/package it using the same TizenBrew module layout (`package.json`, `service.js`, `app/`).
+The saved TizenBrew configuration selects the GitHub module `gh/mlwventures/eli-tv-home` as its auto-launch module. To reproduce that setup, choose the GitHub repository `mlwventures/eli-tv-home` in Module Manager and select Eli Home for auto-launch.
+
+For an npm installation, publish the package first, then add `npm/eli-tv-home`. Both routes use the entry points declared in `package.json`.
 
 TizenBrew should keep Developer Mode host `127.0.0.1`. On this 2017 TV, enable **Autorun Last App** and disable **Autorun Smart Hub** so Eli Home returns after power-on when it was the last open app.
 
