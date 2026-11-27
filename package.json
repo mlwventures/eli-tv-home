@@ -7,6 +7,7 @@
   "appPath": "app/index.html",
   "serviceFile": "service.js",
   "keys": ["ColorF0Red", "ColorF1Green", "ColorF2Yellow", "ColorF3Blue"],
+  "scripts": {"test": "node test/service.cjs"},
   "files": ["app/", "service.js"],
   "keywords": ["tizenbrew", "samsung", "launcher", "home"],
   "license": "MIT"

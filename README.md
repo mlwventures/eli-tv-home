@@ -4,11 +4,11 @@ A no-clutter, remote-first home screen for the Samsung UN55MU7100. It runs as a 
 
 ## Included
 
-- Prime Video — `evKhCgZelL.AmazonIgnitionLauncher2`
-- Plex — `kIciSQlYEM.plex`
-- Netflix — `org.tizen.netflix-app`
-- Spotify — `rJeHak5zRg.Spotify`
-- SiriusXM — visible as unavailable until an installable TV package exists
+- Prime Video â€” `evKhCgZelL.AmazonIgnitionLauncher2`
+- Plex â€” `kIciSQlYEM.plex`
+- Netflix â€” `org.tizen.netflix-app`
+- Spotify â€” `rJeHak5zRg.Spotify`
+- SiriusXM â€” visible as unavailable until an installable TV package exists
 
 ## Install
 
@@ -18,11 +18,11 @@ TizenBrew should keep Developer Mode host `127.0.0.1`. On this 2017 TV, enable *
 
 ## Controls
 
-- Left / Right — select an app
-- OK — launch
-- Red — show the kept-app summary
-- Green — refresh
-- Back — remain in the launcher
+- Left / Right â€” select an app
+- OK â€” launch
+- Red â€” show the kept-app summary
+- Green â€” refresh
+- Back â€” remain in the launcher
 
 ## Performance profile
 
@@ -32,3 +32,5 @@ or repeated textures. Focus is visible immediately, the clock updates once per
 minute. The app-launch service accepts only local origins and the four
 allowlisted installed app IDs; it uses the TV's loopback app API first and the
 Tizen application API as a bounded fallback.
+
+The separate read-only diagnostics route accepts the configured maintenance workstation, including its IPv4-mapped address. Run `npm test` on a development machine to check launcher and diagnostics routing with simulated TV APIs.

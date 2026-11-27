@@ -1,12 +1,13 @@
 // Local-only app-launch service for TizenBrew (Node 4 / ES5 compatible).
 var http=require('http'),url=require('url'),fs=require('fs');
 var PORT=8093,HOSTS=['127.0.0.1:'+PORT,'localhost:'+PORT],LOCAL_ORIGIN=/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/;
-var ALLOWED={
-  'evKhCgZelL.AmazonIgnitionLauncher2':1,
-  'kIciSQlYEM.plex':1,
-  'org.tizen.netflix-app':1,
-  'rJeHak5zRg.Spotify':1
-};
+var DIAGNOSTIC_PEER = '192.168.10.62';
+var ALLOWED = [
+  'evKhCgZelL.AmazonIgnitionLauncher2',
+  'kIciSQlYEM.plex',
+  'org.tizen.netflix-app',
+  'rJeHak5zRg.Spotify'
+];
 function send(res,code,text){try{res.writeHead(code,{'Content-Type':'text/plain; charset=utf-8'});res.end(text||'')}catch(e){}}
 function launchWithTizen(id,res){
   if(typeof tizen==='undefined')return send(res,500,'Tizen API unavailable');
@@ -42,10 +43,30 @@ function diag(){return {
   },
   directories:{dev:list('/dev'),devI2c:list('/dev',4096),apps:list('/opt/usr/apps'),usrBin:list('/usr/bin',4096),procSysKernel:list('/proc/sys/kernel')}
 }}
-function handler(req,res){try{var q=url.parse(req.url,true),origin=req.headers.origin,remote=(req.connection&&req.connection.remoteAddress)||'';
-  if(q.pathname==='/diag'){
-    if(remote.indexOf('192.168.10.62')<0)return send(res,403,'');
-    res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify(diag()));
+function handler(req, res) {
+  try {
+    var route = url.parse(req.url, true);
+    if (route.pathname === '/diag') {
+      var peer = req.connection && req.connection.remoteAddress;
+      if (peer !== DIAGNOSTIC_PEER && peer !== '::ffff:' + DIAGNOSTIC_PEER) {
+        return send(res, 403, '');
+      }
+      res.writeHead(200, {'Content-Type': 'application/json', 'Cache-Control': 'no-store'});
+      return res.end(JSON.stringify(diag()));
+    }
+
+    var origin = req.headers.origin;
+    if (HOSTS.indexOf(req.headers.host) < 0 || !LOCAL_ORIGIN.test(origin || '')) {
+      return send(res, 403, '');
+    }
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    var id = String(route.query.id || '');
+    if (route.pathname !== '/launch' || ALLOWED.indexOf(id) < 0) {
+      return send(res, 404, '');
+    }
+    launch(id, res);
+  } catch (e) {
+    send(res, 500, 'error');
   }
-  if(HOSTS.indexOf(req.headers.host)<0||!LOCAL_ORIGIN.test(origin||''))return send(res,403,'');res.setHeader('Access-Control-Allow-Origin',origin);if(q.pathname!=='/launch'||!ALLOWED[String(q.query.id||'')])return send(res,404,'');launch(String(q.query.id),res)}catch(e){send(res,500,'error')}}
+}
 try{var server=process.__eliHomeServer;if(server){server.removeAllListeners('request');server.on('request',handler)}else{server=http.createServer(handler);server.on('error',function(){});server.listen(PORT,'0.0.0.0');process.__eliHomeServer=server}}catch(e){}
